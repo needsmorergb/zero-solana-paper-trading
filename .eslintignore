@@ -1,0 +1,21 @@
+# Generated bundle files (built by esbuild)
+src/*.bundle.*.js
+src/*.bundle.js
+src/content.bundle.*.js
+src/content.bundle.js
+src/bridge.bundle.*.js
+src/welcome/welcome.bundle.js
+
+# Legacy entry point (unused, has top-level return)
+src/content.js
+
+# Smoketest runtime artifacts (not source)
+tests/smoketests/.runs/
+tests/smoketests/.profile/
+node_modules/
+
+# Test files — WR-03 (Phase 50 review): the no-restricted-syntax rule against
+# `.tier = X` assignments fires on intentional legacy-field test setup in
+# analytics-debug-strip.test.js. Tests exercise field paths that production
+# code is forbidden from touching.
+**/*.test.js

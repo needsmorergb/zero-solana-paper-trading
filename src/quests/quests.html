@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZERO Quests</title>
+    <link rel="stylesheet" href="quests.css" />
+  </head>
+  <body>
+    <div class="quests-container">
+      <div class="quests-header">
+        <div class="header-left">
+          <span class="brand">ZERO<span class="dot">.</span></span>
+          <span class="header-title">Quests</span>
+        </div>
+        <div class="header-right">
+          <div class="days-earned" id="daysEarned">
+            <span class="days-count" id="daysCount">0</span>
+            <span class="days-label">days earned</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quests-subtitle">Complete quests to earn free Elite days. No credit card needed.</div>
+
+      <div id="questList" class="quest-list">
+        <!-- Populated by JS -->
+        <div class="quest-loading">Loading quests...</div>
+      </div>
+
+      <div class="referral-section" id="referralSection" style="display:none;">
+        <div class="referral-header">Invite Friends</div>
+        <div class="referral-body">
+          <p>Share your code. Both you and your friend get 7 days of Elite free.</p>
+          <div class="referral-code-row">
+            <code class="referral-code" id="referralCode">---</code>
+            <button class="referral-copy" id="referralCopy">Copy Link</button>
+          </div>
+          <div class="referral-stats" id="referralStats"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="quests.js"></script>
+  </body>
+</html>

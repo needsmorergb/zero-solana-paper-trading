@@ -1,0 +1,102 @@
+name = "zero-context-api"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+[triggers]
+# "0 13 * * *" = daily 13:00 UTC KOL Paper-Hands campaign scan (precompute).
+crons = ["*/30 * * * *", "*/5 * * * *", "0 */6 * * *", "0 * * * *", "0 13 * * *"]
+
+[vars]
+TWITTER_V24_ENABLED = "true"
+
+# KOL wallet seed list — pipe-separated wallet addresses. Set via:
+#   wrangler secret put KOL_WALLETS
+# Adaptive weights are stored in MARKET_PULSE_KV under key `kol_state` and updated
+# automatically by discoverHighPerformers in the full (*/30) cron.
+# KOL_WALLETS = "<set via wrangler secret>"
+
+[[kv_namespaces]]
+binding = "MARKET_PULSE_KV"
+id = "<KV_NAMESPACE_ID>"
+
+[[kv_namespaces]]
+binding = "LICENSE_CACHE"
+id = "<KV_NAMESPACE_ID>"
+
+# Growth engine KV namespaces
+[[kv_namespaces]]
+binding = "EMAIL_LIST"
+id = "<KV_NAMESPACE_ID>"
+
+# PROMO_CODES + TRIAL_STATE: previously dashboard-bound. Added to toml 2026-05-17
+# (Phase 42) because a `wrangler deploy` was stripping them and breaking
+# /promo/redeem with `server_misconfigured`. Source-of-truth is now this file.
+# If you change the binding via dashboard, also update here OR the next deploy
+# will overwrite your dashboard change.
+[[kv_namespaces]]
+binding = "PROMO_CODES"
+id = "<KV_NAMESPACE_ID>"
+
+[[kv_namespaces]]
+binding = "TRIAL_STATE"
+id = "<KV_NAMESPACE_ID>"
+
+# Shareable trade cards (Phase 2) — 30-day TTL per entry
+[[kv_namespaces]]
+binding = "CARDS"
+id = "<KV_NAMESPACE_ID>"
+
+# Quest system progress (Phase 3)
+[[kv_namespaces]]
+binding = "QUEST_STATE"
+id = "<KV_NAMESPACE_ID>"
+
+# Phase 39 — Referral codes (forward: code → {instanceId, wallet, createdAt}; reverse: instanceId → code)
+# TODO: Run `npx wrangler kv namespace create REFERRAL_CODES` and substitute returned id before `wrangler deploy`.
+[[kv_namespaces]]
+binding = "REFERRAL_CODES"
+id = "<KV_NAMESPACE_ID>"
+
+# Phase 39 — Install attribution: instanceId → {referrer_instance_id, referrer_code, matchedAt, method}
+# TODO: Run `npx wrangler kv namespace create INSTALL_ATTRIBUTION` and substitute returned id before `wrangler deploy`.
+[[kv_namespaces]]
+binding = "INSTALL_ATTRIBUTION"
+id = "<KV_NAMESPACE_ID>"
+
+# Phase 39 — Recent /r/<code> click ledger (click:<ipHash>:<uaHash>:<ts> → {code, ts}), 24h TTL
+# TODO: Run `npx wrangler kv namespace create ATTRIBUTION_LEDGER` and substitute returned id before `wrangler deploy`.
+[[kv_namespaces]]
+binding = "ATTRIBUTION_LEDGER"
+id = "<KV_NAMESPACE_ID>"
+
+# Phase 39 — Bounty ledger: bounty:<state>:<bountyId> records (states: pending | eligible | cancelled | queued-review | paid)
+# Also wallet index (bounty:wallet:<wallet>:<ts>:<bountyId>) and payer index (bounty:payer:<instanceId>).
+# TODO: Run `npx wrangler kv namespace create BOUNTY_LEDGER` and substitute returned id before `wrangler deploy`.
+[[kv_namespaces]]
+binding = "BOUNTY_LEDGER"
+id = "<KV_NAMESPACE_ID>"
+
+# Phase B2-worker — Anonymous user feedback ingest (feedback:<ts>:<instanceId>:<id> → record JSON).
+# Created 2026-05-26 via `npx wrangler kv namespace create FEEDBACK_LEDGER`.
+[[kv_namespaces]]
+binding = "FEEDBACK_LEDGER"
+id = "<KV_NAMESPACE_ID>"
+
+# AUTOTRIAL reinstall-farming guard — trial_attempt:<ipHash>:<uaHash> → {grantedAt, instanceId}.
+# Blocks a device (IP+UA fingerprint) from re-granting the AUTOTRIAL_WELCOME 7-day trial
+# within TRIAL_FINGERPRINT_WINDOW_MS after an uninstall/reinstall wipes chrome.storage.local
+# (which mints a fresh instanceId that defeats the per-instance trial:<instanceId> dedupe).
+# Fail-open: if this binding is absent the check is skipped and the trial is granted as before.
+[[kv_namespaces]]
+binding = "TRIAL_ATTEMPT_LEDGER"
+id = "<KV_NAMESPACE_ID>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zero-market-pulse"
+database_id = "<D1_DATABASE_ID>"
+
+[[d1_databases]]
+binding = "TRADES_DB"
+database_name = "zero-trades"
+database_id = "<D1_DATABASE_ID>"

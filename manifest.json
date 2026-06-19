@@ -1,0 +1,261 @@
+{
+  "manifest_version": 3,
+  "name": "ZER\u00d8 - Solana Trading Intelligence",
+  "version": "3.5.4",
+  "description": "Shadow real trades. Paper trade risk-free. Score tokens for rugs. Behavioral alerts. 7 days of Elite free, no card.",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "externally_connectable": {
+    "matches": [
+      "https://get-zero.xyz/*",
+      "https://www.get-zero.xyz/*"
+    ]
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://axiom.trade/*",
+    "https://trade.padre.gg/*",
+    "https://trojan.com/*",
+    "https://trojanonsolana.com/*",
+    "https://dexscreener.com/*",
+    "https://photon-sol.tinyastro.io/*",
+    "https://bullx.io/*",
+    "https://neo.bullx.io/*",
+    "https://gmgn.ai/*",
+    "https://birdeye.so/*",
+    "https://api.coinbase.com/*",
+    "https://api.kraken.com/*",
+    "https://api.dexscreener.com/*",
+    "https://api.coingecko.com/*",
+    "https://zero-context-api.zerodata1.workers.dev/*",
+    "https://zero-diagnostics.zerodata1.workers.dev/*",
+    "https://api.get-zero.xyz/*",
+    "https://pilot.get-zero.xyz/*",
+    "https://api.rugcheck.xyz/*",
+    "https://mainnet.helius-rpc.com/*"
+  ],
+  "icons": {
+    "16": "assets/zero-16.png",
+    "32": "assets/zero-32.png",
+    "48": "assets/zero-48.png",
+    "128": "assets/zero-128.png"
+  },
+  "action": {
+    "default_title": "ZER\u00d8",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/zero-16.png",
+      "32": "assets/zero-32.png",
+      "48": "assets/zero-48.png",
+      "128": "assets/zero-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://axiom.trade/*"
+      ],
+      "js": [
+        "src/content.bundle.axiom.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://axiom.trade/*"
+      ],
+      "js": [
+        "src/bridge.bundle.axiom.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://trade.padre.gg/*"
+      ],
+      "js": [
+        "src/content.bundle.padre.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://trade.padre.gg/*"
+      ],
+      "js": [
+        "src/bridge.bundle.padre.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://trojan.com/*",
+        "https://trojanonsolana.com/*"
+      ],
+      "js": [
+        "src/content.bundle.trojan.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://trojan.com/*",
+        "https://trojanonsolana.com/*"
+      ],
+      "js": [
+        "src/bridge.bundle.trojan.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://dexscreener.com/*"
+      ],
+      "js": [
+        "src/content.bundle.dexscreener.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://dexscreener.com/*"
+      ],
+      "js": [
+        "src/bridge.bundle.dexscreener.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://photon-sol.tinyastro.io/*"
+      ],
+      "js": [
+        "src/content.bundle.photon.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://photon-sol.tinyastro.io/*"
+      ],
+      "js": [
+        "src/bridge.bundle.photon.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://bullx.io/*",
+        "https://neo.bullx.io/*"
+      ],
+      "js": [
+        "src/content.bundle.bullx.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://bullx.io/*",
+        "https://neo.bullx.io/*"
+      ],
+      "js": [
+        "src/bridge.bundle.bullx.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://gmgn.ai/*"
+      ],
+      "js": [
+        "src/content.bundle.gmgn.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://gmgn.ai/*"
+      ],
+      "js": [
+        "src/bridge.bundle.gmgn.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://birdeye.so/*"
+      ],
+      "js": [
+        "src/content.bundle.birdeye.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://birdeye.so/*"
+      ],
+      "js": [
+        "src/bridge.bundle.birdeye.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/page-bridge.js",
+        "src/professor.png"
+      ],
+      "matches": [
+        "https://axiom.trade/*"
+      ]
+    },
+    {
+      "resources": [
+        "src/professor.png"
+      ],
+      "matches": [
+        "https://trade.padre.gg/*"
+      ]
+    },
+    {
+      "resources": [
+        "src/professor.png"
+      ],
+      "matches": [
+        "https://trojan.com/*",
+        "https://trojanonsolana.com/*",
+        "https://dexscreener.com/*",
+        "https://photon-sol.tinyastro.io/*",
+        "https://bullx.io/*",
+        "https://neo.bullx.io/*",
+        "https://gmgn.ai/*",
+        "https://birdeye.so/*"
+      ]
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2jdXd4++TiGnZBiN9HMSSsS5nrC89/dOz353IGJmH8KmCYUkunR3cTo3eJJ05IxYZrQztTdfvCFyIRcyNmO09sEvQHCPdvvfUAiSP6RNMxzp5R6DI/TpU+Oeb+jdiuVhahX3Ml54TODkmX57w0ANXLt17x0QEN2fJ7p7a9veqvjvB+zaMEcien3lNhk3S1tN7VPST15bRIC3RRS5s75AVGTxGNNkcGG761Fuvq6Sh6uJKI9iom1A83K05BUj7fnFxfJaKvtt70EofLrR/umewvJtBYiHiPoAcmQLZfge8D7XYKi7lTAfyW/VuSRokCBGjGPuqh9lHkWzpFxG8bzQowIDAQAB"
+}

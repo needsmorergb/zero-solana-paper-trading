@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZERØ — Solana Trading Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="welcome.css" />
+</head>
+<body>
+    <div class="welcome-container">
+        <header class="welcome-eyebrow">
+            <div class="brand" data-testid="welcome-brand">ZERØ</div>
+            <span class="status-dot"></span>
+            <span class="status-text">Active</span>
+        </header>
+
+        <!-- D2 (Phase 50, Stage 1 #1): Static above-the-fold value-prop hero.
+             Pure HTML/inline-style so it paints BEFORE welcome.bundle.js loads —
+             never wait on JS to communicate the core promise. -->
+        <header class="welcome-hero" style="text-align:center; padding:24px 16px 8px;" data-testid="welcome-hero">
+            <h1 style="font-size:26px; font-weight:700; color:#f8fafc; margin:0 0 8px;">Never get rugged again.</h1>
+            <p style="font-size:14px; color:#94a3b8; margin:0;">Trust Score on every Solana token. Free, forever. Pro is for traders who want to keep their gains.</p>
+        </header>
+
+        <!-- Mount for the one-time post-auto-redeem confirmation toast (D4).
+             Rendered below the hero / above stats; never blocks the trial banner. -->
+        <div id="welcome-toast-root"></div>
+
+        <section id="stats-panel" class="stats-panel" hidden></section>
+
+        <!-- Phase 42 Plan 42-03: trial banner + Elite intro card mount points.
+             Trial context lands before the launcher / scanner / demo flow.
+             D1 (Phase 50): launcher hero is now ABOVE scanner, demo demoted to
+             proof-below-the-CTAs (was: demo → launcher → scanner). -->
+        <section id="trial-banner-root"></section>
+        <section id="elite-intro-root"></section>
+
+        <section id="launcher-root" class="launcher-section" data-testid="welcome-launcher"></section>
+
+        <section id="scanner-root" class="scanner-section scanner-secondary" data-testid="welcome-scanner-secondary"></section>
+
+        <section id="demo-root" class="demo-section" data-testid="welcome-demo"></section>
+
+        <footer class="welcome-footer">
+            <p>ZERØ logs your real trades in Shadow Mode and runs a parallel paper portfolio with 10 SOL on every chart you open.</p>
+        </footer>
+    </div>
+    <script src="welcome.bundle.js"></script>
+</body>
+</html>

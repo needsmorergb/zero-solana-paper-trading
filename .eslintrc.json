@@ -1,0 +1,41 @@
+{
+    "env": {
+        "browser": true,
+        "es2021": true,
+        "webextensions": true
+    },
+    "extends": "eslint:recommended",
+    "parserOptions": {
+        "ecmaVersion": "latest",
+        "sourceType": "module"
+    },
+    "rules": {
+        "no-unused-vars": [
+            "warn",
+            {
+                "argsIgnorePattern": "^_"
+            }
+        ],
+        "no-console": "off",
+        "prefer-const": "warn",
+        "no-var": "error",
+        "no-restricted-syntax": [
+            "warn",
+            {
+                "selector": "CallExpression[callee.object.name='Store'][callee.property.name='isElite']",
+                "message": "Store.isElite() returns TRUE for Elite Preview users — using it as a 'hide preview chrome' gate suppresses the very indicators that tell users they ARE in preview (this broke v3.3.1 funneling). Use Store.isPaidElite() for preview-chrome suppression / conversion-target gates. Use Store.isElite() ONLY for feature access (Insights, Replay), analytics tagging, or paywall suppression. To suppress this warning when isElite is genuinely correct, add `// eslint-disable-next-line no-restricted-syntax -- preview-ok: <reason>` above the call."
+            },
+            {
+                "selector": "AssignmentExpression[left.type='MemberExpression'][left.property.name='tier']",
+                "message": "Direct writes to settings.tier are forbidden — tier is derived from facts (license, trial, elitePreview). Set the underlying fact instead (license.valid, trial.expiresAt, elitePreview.active) and let Store.isElite() / Store.isPaidElite() / Store.getCurrentEntitlement() compute the value. See Phase 50 (internal planning notes). Escape hatch: // eslint-disable-next-line no-restricted-syntax -- tier-write-ok: <reason>"
+            },
+            {
+                "selector": "MemberExpression[property.name='tier'][object.type='MemberExpression'][object.property.name='settings']",
+                "message": "Reading settings.tier is forbidden — Phase 50 deleted the cached field, so this resolves to undefined ('free') for EVERY user (this silently broke trial→paid analytics tagging in v3.4.8). Use Store.getTierLabel() for an 'elite'|'free' label, Store.getCurrentEntitlement() for paid/trial/preview/none, or Store.isElite()/isPaidElite() for gates. See Phase 50 (internal planning notes). Escape hatch (migration/invariant code only): // eslint-disable-next-line no-restricted-syntax -- tier-read-ok: <reason>"
+            }
+        ]
+    },
+    "globals": {
+        "chrome": "readonly"
+    }
+}

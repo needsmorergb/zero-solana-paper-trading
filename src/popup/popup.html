@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZERO - Main Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body data-testid="popup-wrap">
+    <div class="extension-container">
+      <!-- Header -->
+      <header class="header" data-testid="popup-header">
+        <div class="header-left">
+          <img id="zeroIcon" class="header-logo" alt="ZERO" data-testid="popup-logo" />
+          <h2 class="header-title" data-testid="popup-title">ZER<span>&#216;</span></h2>
+        </div>
+        <div class="header-version" data-testid="popup-version">v<span id="ver" data-testid="popup-version-number">0.1.0</span></div>
+      </header>
+
+      <!-- Status Card -->
+      <div class="glass-panel status-card">
+        <div class="status-top">
+          <span class="badge badge-mode" id="statusMode" data-testid="popup-status-mode">PAPER</span>
+          <span class="badge badge-tier" id="statusTier" data-testid="popup-status-tier">FREE</span>
+          <div class="status-pnl">
+            <span class="statusPnl" id="statusPnl" data-testid="popup-status-pnl"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Menu -->
+      <div class="action-menu">
+        <button id="btnDashboard" class="action-btn cyan-btn glass-panel" type="button">
+          <span class="label">Dashboard</span>
+          <span id="dashboardBadge" class="dashboard-badge" style="display:none;">NEW</span>
+          <span class="material-symbols-outlined icon">dashboard</span>
+        </button>
+        <button id="btnWalkthrough" class="action-btn purple-btn glass-panel" type="button">
+          <span class="label">Walkthrough</span>
+          <span class="material-symbols-outlined icon">school</span>
+        </button>
+        <button id="btnQuests" class="action-btn cyan-btn glass-panel" type="button">
+          <span class="label">Quests</span>
+          <span id="questBadge" class="quest-badge" style="display:none;"></span>
+          <span class="material-symbols-outlined icon">emoji_events</span>
+        </button>
+      </div>
+
+      <!-- DEX Bar -->
+      <div class="dex-bar">
+        <strong>Works on</strong> Axiom · BullX · Photon · GMGN · DexScreener · Birdeye · Trojan · Terminal
+      </div>
+
+      <!-- Upgrade Row (free users only) -->
+      <div id="upgradeRow" class="upgrade-row" style="display:none;">
+        <button id="upgradeLink" class="upgradeBtn" type="button">
+          <span class="upgrade-main">UPGRADE TO ELITE</span>
+          <span class="upgrade-sub">$14.99/mo · or $349 lifetime</span>
+        </button>
+        <button id="promoLink" class="promo-link" type="button">Enter license key</button>
+      </div>
+
+      <!-- Promo Modal (hidden) -->
+      <div id="promoModal" class="promo-modal-overlay" style="display:none;">
+        <div class="promo-modal">
+          <div class="promo-modal-title">Enter License Key</div>
+          <div class="promo-modal-form">
+            <input type="text" id="promoInput" class="promo-modal-input" placeholder="mem_xxx... or PROMO CODE" maxlength="64" autocomplete="off" />
+            <button id="promoRedeem" class="promo-modal-btn">Redeem</button>
+          </div>
+          <div id="promoStatus" class="promo-modal-status"></div>
+          <button id="promoClose" class="promo-modal-close">&times;</button>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-links">
+          <a id="supportLink" href="#">Support</a>
+          <a id="discordLink" href="#">Discord</a>
+          <a id="xLink" href="#">Follow</a>
+          <a id="websiteLink" href="#">Website</a>
+        </div>
+        <p class="footer-disclaimer">ZERO is a tool, not financial advice. Your real wallet is never touched.</p>
+      </footer>
+
+      <!-- QA Panel -->
+      <div id="qaCard" class="glass-panel qa-card">
+        <div class="qaTitle">QA Tools</div>
+        <label class="qaToggle"><input id="qaForceElite" type="checkbox" /> Force Elite</label>
+        <label class="qaToggle"><input id="qaLightDom" type="checkbox" /> Light-DOM HUD</label>
+        <label class="qaToggle"><input id="qaForceBanner" type="checkbox" /> Force Debug Banner</label>
+        <label class="qaToggle">
+          <input id="qaAutoReload" type="checkbox" /> Auto-reload
+          <input id="qaAutoReloadMin" type="number" min="2" max="60" value="10" />
+          <span class="qaSuffix">min</span>
+        </label>
+        <div class="qaBtnRow">
+          <button id="qaReloadExt" class="qaBtn" type="button">Reload Extension</button>
+          <button id="qaReloadTabs" class="qaBtn" type="button">Reload QA Tabs</button>
+        </div>
+        <div class="qaNote">QA flags apply to all supported DEX tabs.</div>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

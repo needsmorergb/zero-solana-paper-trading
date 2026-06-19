@@ -1,0 +1,15 @@
+# Copy to .dev.vars (gitignored) for `wrangler dev`, or set in production with
+# `wrangler secret put <NAME>`. These are names only — never commit real values.
+
+HELIUS_API_KEY=
+SHYFT_API_KEY=
+BIRDEYE_API_KEY=
+RESEND_API_KEY=
+POSTHOG_API_KEY=
+POSTHOG_PERSONAL_API_KEY=
+WHOP_API_KEY=
+WHOP_WEBHOOK_SECRET=
+HELIO_API_KEY=
+HELIO_WEBHOOK_SECRET=
+ADMIN_TOKEN=
+ATTRIBUTION_SALT=

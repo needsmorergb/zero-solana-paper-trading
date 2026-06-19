@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build / cache
+dist/
+build/
+.cache/
+*.bundle.js.map
+
+# Secrets & environment (never commit real values)
+.env
+.env.local
+.env.*.local
+.dev.vars
+tests/smoketests/.env.smoketest
+api/.dev.vars
+
+# Wrangler local state
+.wrangler/
+api/.wrangler/
+
+# Extension packaging
+*.zip
+*.crx
+*.pem
+
+# Test artifacts
+test-results/
+tests/smoketests/.runs/
+tests/smoketests/.profile/
+.pw-user-data/
+.pw-user-data-*/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,376 @@
+/* ── Design Tokens ── */
+:root {
+  --bg: #0A1118;
+  --primary: #13ddec;
+  --purple: #9D4EDD;
+  --yellow: #FFD166;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --text-main: #E2E8F0;
+  --muted: #64748B;
+  --disclaimer: #475569;
+  --glow-cyan: 0 0 15px rgba(19, 221, 236, 0.15);
+  --glow-purple: 0 0 15px rgba(157, 78, 221, 0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 360px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-main);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+.extension-container {
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Glass Panel ── */
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(16px);
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-glass);
+}
+.header-left { display: flex; align-items: center; gap: 8px; }
+.header-logo { width: 20px; height: 20px; }
+.header-title {
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.header-version {
+  background: var(--surface);
+  border: 1px solid var(--border-glass);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ── Status Card ── */
+.status-card {
+  margin: 10px 12px 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.status-top { display: flex; align-items: center; gap: 8px; }
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.badge-mode {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-main);
+  transition: all 0.4s ease;
+}
+.badge-tier {
+  border: 1px solid var(--muted);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.4s ease;
+}
+.badge-tier[data-tier="elite"] {
+  border-color: #8b5cf6;
+  color: #a78bfa;
+  background: rgba(139, 92, 246, 0.1);
+}
+.badge-tier.tier-upgraded {
+  animation: tierFlash 1.5s ease-out;
+}
+@keyframes tierFlash {
+  0% { transform: scale(1); box-shadow: none; }
+  20% { transform: scale(1.3); box-shadow: 0 0 20px rgba(139, 92, 246, 0.6); background: rgba(139, 92, 246, 0.3); }
+  100% { transform: scale(1); box-shadow: none; }
+}
+.badge-mode[data-mode="shadow"] { color: #a78bfa; }
+.badge-mode[data-mode="analysis"] { color: #60a5fa; }
+.status-pnl { margin-left: auto; }
+.statusPnl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.statusPnl.positive { color: var(--primary); }
+.statusPnl.negative { color: #ef4444; }
+
+/* ── Action Buttons ── */
+.action-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px 0;
+}
+.action-btn {
+  height: 40px;
+  width: 100%;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  justify-content: space-between;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  position: relative;
+}
+.action-btn:hover { background: var(--surface-hover); transform: translateX(4px); }
+.action-btn.cyan-btn:hover { box-shadow: var(--glow-cyan); border-left-color: var(--primary); }
+.action-btn.purple-btn:hover { box-shadow: var(--glow-purple); border-left-color: var(--purple); }
+.action-btn:active { opacity: 0.8; }
+.action-btn .label { font-size: 13px; font-weight: 500; color: var(--text-main); }
+.action-btn.purple-btn .label { color: var(--purple); }
+.action-btn .icon { font-size: 16px; color: var(--muted); transition: color 0.15s; }
+.action-btn.cyan-btn:hover .icon { color: var(--primary); }
+.action-btn.purple-btn .icon { color: var(--purple); }
+
+/* ── Dashboard NEW Badge ── */
+.dashboard-badge {
+  position: absolute;
+  top: 6px;
+  right: 36px;
+  background: var(--primary);
+  color: var(--bg);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  min-width: 28px;
+  height: 14px;
+  line-height: 14px;
+  text-align: center;
+  border-radius: 7px;
+  padding: 0 4px;
+}
+
+/* ── Quest Badge ── */
+.quest-badge {
+  position: absolute;
+  top: 6px;
+  right: 36px;
+  background: var(--primary);
+  color: var(--bg);
+  font-size: 9px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  line-height: 16px;
+  text-align: center;
+  border-radius: 8px;
+  padding: 0 3px;
+}
+
+/* ── DEX Bar ── */
+.dex-bar {
+  padding: 8px 12px;
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.4;
+  border-top: 1px solid var(--border-glass);
+  margin-top: 8px;
+}
+.dex-bar strong { color: var(--text-main); font-weight: 600; }
+
+/* ── Upgrade Row ── */
+.upgrade-row { padding: 6px 12px 0; }
+.upgradeBtn {
+  width: 100%;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(99, 102, 241, 0.08));
+  border: 1.5px solid rgba(139, 92, 246, 0.35);
+  color: #a78bfa;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.upgrade-main { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+.upgrade-sub { font-size: 10px; font-weight: 500; opacity: 0.7; }
+.upgradeBtn:hover {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(99, 102, 241, 0.15));
+  border-color: rgba(139, 92, 246, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.2);
+}
+
+/* ── Promo Link ── */
+.promo-link {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 4px 0 0;
+  font-family: 'Inter', sans-serif;
+  transition: color 0.15s;
+}
+.promo-link:hover { color: #a78bfa; }
+
+/* ── Promo Modal ── */
+.promo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: promoFadeIn 0.2s ease-out;
+}
+.promo-modal {
+  position: relative;
+  background: linear-gradient(160deg, #1a1a2e, #0f172a);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 16px;
+  padding: 24px 20px;
+  width: 300px;
+  text-align: center;
+}
+.promo-modal-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 14px;
+}
+.promo-modal-form { display: flex; gap: 8px; }
+.promo-modal-input {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #f8fafc;
+  font-size: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  outline: none;
+}
+.promo-modal-input:focus { border-color: rgba(139, 92, 246, 0.5); }
+.promo-modal-input::placeholder { color: #4a5568; text-transform: none; letter-spacing: 0; font-family: 'Inter', sans-serif; }
+.promo-modal-btn {
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.promo-modal-btn:hover { box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4); }
+.promo-modal-btn:disabled { opacity: 0.6; cursor: default; }
+.promo-modal-status {
+  font-size: 12px;
+  min-height: 16px;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+.promo-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+.promo-modal-close:hover { color: #94a3b8; }
+@keyframes promoFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Walkthrough Error ── */
+.walkthroughErr {
+  display: none;
+  font-size: 11px;
+  color: #f87171;
+  text-align: center;
+  margin: 4px 12px;
+  padding: 6px;
+  background: rgba(248, 113, 113, 0.1);
+  border-radius: 6px;
+}
+
+/* ── Footer ── */
+.footer {
+  padding: 8px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.footer-links { display: flex; justify-content: center; gap: 20px; }
+.footer-links a { font-size: 11px; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+.footer-links a:hover { color: var(--text-main); }
+.footer-disclaimer {
+  text-align: center;
+  font-size: 9px;
+  color: var(--disclaimer);
+  max-width: 280px;
+  margin: 0 auto;
+  line-height: 1.3;
+}
+
+/* ── QA Panel ── */
+.qa-card { margin: 0 12px 10px; border-radius: 10px; padding: 12px; }
+.qaTitle { font-weight: 800; margin-bottom: 6px; font-size: 12px; }
+.qaToggle { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.qaToggle input[type="checkbox"] { transform: translateY(1px); }
+.qaToggle input[type="number"] { width: 48px; padding: 3px 5px; border-radius: 4px; border: 1px solid var(--border-glass); background: rgba(255,255,255,0.06); color: var(--text-main); font-size: 11px; }
+.qaSuffix { color: var(--muted); }
+.qaBtnRow { display: flex; gap: 6px; margin-top: 4px; }
+.qaBtn { flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border-glass); background: rgba(255,255,255,0.06); color: var(--text-main); cursor: pointer; font-size: 11px; font-weight: 700; font-family: 'Inter', sans-serif; }
+.qaBtn:hover { background: rgba(255,255,255,0.08); }
+.qaNote { margin-top: 4px; font-size: 10px; color: var(--muted); }
+
+/* Email gate removed — users get 5 Elite preview trades on install instead */
+
+/* ── ENTRY-10: zero-state PnL copy on first install ── */
+#statusPnl.zero-state {
+  color: rgba(255, 255, 255, 0.55);
+  font-style: normal;
+  font-size: 13px;
+}

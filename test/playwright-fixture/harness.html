@@ -1,0 +1,169 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CoachingBanner shadow-DOM CSS test harness</title>
+  <style>
+    body { margin: 0; padding: 20px; background: #0a0a0f; color: #fff; font-family: monospace; }
+    #host-pnl-hud, #host-buy-hud { display: block; }
+    .label { padding: 4px 8px; margin: 8px 0; background: #1a1a2e; }
+  </style>
+</head>
+<body>
+  <div class="label">Host: pnl-hud (Shadow Mode fallback target)</div>
+  <div id="host-pnl-hud"></div>
+
+  <div class="label">Host: buy-hud (Paper Mode primary target)</div>
+  <div id="host-buy-hud"></div>
+
+  <pre id="result">waiting...</pre>
+
+  <script>
+    // Stub chrome.* APIs that Store touches at module-evaluation time
+    window.chrome = {
+      storage: {
+        local: {
+          get: (_, cb) => cb && cb({}),
+          set: (_, cb) => cb && cb(),
+          remove: (_, cb) => cb && cb(),
+        },
+        session: {
+          get: () => Promise.resolve({}),
+          set: () => Promise.resolve(),
+        },
+        onChanged: { addListener: () => {} },
+      },
+      runtime: {
+        id: 'test-extension-id',
+        sendMessage: () => Promise.resolve({}),
+        onMessage: { addListener: () => {} },
+        getURL: (p) => p,
+      },
+      alarms: {
+        create: () => {},
+        clear: () => {},
+        get: () => Promise.resolve(null),
+        onAlarm: { addListener: () => {} },
+      },
+    };
+
+    // Build the shadow DOM the way OverlayManager would. Two host divs so we
+    // can test both Paper Mode (buy-hud) and Shadow Mode (pnl-hud) targets.
+    const pnlShadow = document.getElementById('host-pnl-hud').attachShadow({ mode: 'open' });
+    const buyShadow = document.getElementById('host-buy-hud').attachShadow({ mode: 'open' });
+
+    // Create container elements inside each shadow root that match the real
+    // ID constants from src/modules/ui/ids.js
+    const pnlHudEl = document.createElement('div');
+    pnlHudEl.id = 'paper-pnl-hud';
+    pnlHudEl.style.cssText = 'width: 600px; padding: 8px; background: #111; color: #fff;';
+    pnlHudEl.textContent = 'PNL HUD strip';
+    pnlShadow.appendChild(pnlHudEl);
+
+    const buyHudEl = document.createElement('div');
+    buyHudEl.id = 'paper-buyhud-root';
+    buyHudEl.style.cssText = 'width: 320px; padding: 8px; background: #111; color: #fff;';
+    buyHudEl.textContent = 'Buy HUD container';
+    buyShadow.appendChild(buyHudEl);
+
+    // Expose the shadow roots for the test driver
+    window.__test = { pnlShadow, buyShadow, pnlHudEl, buyHudEl };
+  </script>
+
+  <!-- Load the bundled CoachingBanner IIFE -->
+  <script src="./coaching-banner.iife.js"></script>
+
+  <script>
+    // The IIFE exports CoachingBanner under window.ZeroCoachingTest
+    window.__test.CoachingBanner = window.ZeroCoachingTest.CoachingBanner;
+
+    // Helper: render a banner into a given shadow target by directly invoking
+    // injectStyles + show. We need to fool CoachingBanner.show() into using OUR
+    // shadow root; the simplest way is to override OverlayManager via the bundle's
+    // module-scoped reference — but that's not exposed. Instead, we test the
+    // *unit* the fix changed: inject styles into a shadow target, then manually
+    // create a banner element with the same class name and verify computed style.
+
+    window.__test.run = (label) => {
+      const target = label === 'pnl' ? window.__test.pnlShadow : window.__test.buyShadow;
+      const hudEl = label === 'pnl' ? window.__test.pnlHudEl : window.__test.buyHudEl;
+
+      // Step 1: inject styles into the shadow root via the actual fix
+      window.__test.CoachingBanner.injectStyles(target);
+
+      // Step 2: render a banner element with the real class names that the
+      // styles target. We mirror what CoachingBanner.show() does internally.
+      const banner = document.createElement('div');
+      banner.className = 'zero-coaching-banner';
+      banner.setAttribute('data-trigger', 'velocity');
+      banner.setAttribute('data-severity', 'warning');
+      banner.innerHTML = `
+        <div class="coaching-content">
+          <div class="coaching-icon"></div>
+          <div class="coaching-text">
+            <div class="coaching-label" data-severity="warning">VELOCITY</div>
+            <div class="coaching-main">5 trades in 10 minutes.</div>
+          </div>
+          <button class="coaching-dismiss" aria-label="Dismiss">&times;</button>
+        </div>
+        <div class="coaching-actions">
+          <button class="coaching-pause" aria-label="Pause trading for 5 minutes">Pause 5 min</button>
+        </div>
+      `;
+      hudEl.appendChild(banner);
+
+      // Step 3: read computed styles on the banner and the pause button
+      const bannerStyles = getComputedStyle(banner);
+      const pauseBtn = banner.querySelector('.coaching-pause');
+      const pauseStyles = getComputedStyle(pauseBtn);
+
+      return {
+        target: label,
+        bannerBackground: bannerStyles.backgroundImage || bannerStyles.backgroundColor,
+        bannerPadding: bannerStyles.padding,
+        bannerBorder: bannerStyles.border,
+        bannerBorderRadius: bannerStyles.borderRadius,
+        bannerMarginTop: bannerStyles.marginTop,
+        pauseButtonPadding: pauseStyles.padding,
+        pauseButtonBackground: pauseStyles.backgroundColor || pauseStyles.backgroundImage,
+        pauseButtonBorderRadius: pauseStyles.borderRadius,
+      };
+    };
+
+    // Also expose a way to compare what computed styles look like WITHOUT the fix:
+    // render a sibling banner OUTSIDE the shadow root in plain document body and
+    // confirm it gets ZERO of those styles (since coaching-banner styles never
+    // make it to document.head with the fix).
+    window.__test.runUnstyled = () => {
+      const banner = document.createElement('div');
+      banner.className = 'zero-coaching-banner';
+      banner.innerHTML = `
+        <div class="coaching-content">
+          <div class="coaching-text">
+            <div class="coaching-label">VELOCITY</div>
+            <div class="coaching-main">5 trades in 10 minutes.</div>
+          </div>
+        </div>
+        <div class="coaching-actions">
+          <button class="coaching-pause">Pause 5 min</button>
+        </div>
+      `;
+      document.body.appendChild(banner);
+      const s = getComputedStyle(banner);
+      const pauseBtn = banner.querySelector('.coaching-pause');
+      const ps = getComputedStyle(pauseBtn);
+      return {
+        target: 'document.body (unstyled control)',
+        bannerBackground: s.backgroundImage || s.backgroundColor,
+        bannerPadding: s.padding,
+        bannerBorder: s.border,
+        bannerBorderRadius: s.borderRadius,
+        bannerMarginTop: s.marginTop,
+        pauseButtonPadding: ps.padding,
+        pauseButtonBackground: ps.backgroundColor || ps.backgroundImage,
+        pauseButtonBorderRadius: ps.borderRadius,
+      };
+    };
+  </script>
+</body>
+</html>
